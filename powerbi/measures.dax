@@ -1,0 +1,140 @@
+// Table market
+INR per USD = SELECTEDVALUE('market'[inr_per_usd])
+
+// Table repo
+Policy repo rate = SELECTEDVALUE('repo'[repo_rate])
+
+// Table cash
+Closing cash = SELECTEDVALUE('cash'[closing])
+
+// Table cash
+Closing debt = SELECTEDVALUE('cash'[debt])
+
+// Table cash
+Total Receipts = SELECTEDVALUE('cash'[receipts])
+
+// Table cash
+Total Payments = SELECTEDVALUE('cash'[payments])
+
+// Table exposure
+Signed FX position = SELECTEDVALUE('exposure'[inr_lakh])
+
+// Table options
+GK call = SELECTEDVALUE('options'[call])
+
+// Table options
+CRR call = SELECTEDVALUE('options'[binomial_call])
+
+// Table options
+GK put = SELECTEDVALUE('options'[put])
+
+// Table options
+Call delta = SELECTEDVALUE('options'[delta_call])
+
+// Table hedges
+Unhedged cost = SELECTEDVALUE('hedges'[unhedged_cost])
+
+// Table hedges
+Forward cost = SELECTEDVALUE('hedges'[forward_cost])
+
+// Table hedges
+Option cost = SELECTEDVALUE('hedges'[option_cost])
+
+// Table futures
+Step MTM = SELECTEDVALUE('futures'[mtm_lakh])
+
+// Table futures
+Cumulative MTM = SELECTEDVALUE('futures'[cumulative_mtm])
+
+// Table swaps
+IRS net cash = SELECTEDVALUE('swaps'[net_cash_lakh])
+
+// Table bond_flows
+Bond cash = SELECTEDVALUE('bond_flows'[cash_lakh])
+
+// Table bond_flows
+Bond PV = SELECTEDVALUE('bond_flows'[pv_lakh])
+
+// Table alm
+Liquidity gap = SELECTEDVALUE('alm'[liquidity_gap])
+
+// Table alm
+Cumulative gap = SELECTEDVALUE('alm'[cumulative_gap])
+
+// Table alm
+Rate Sensitive Assets = SELECTEDVALUE('alm'[rsa])
+
+// Table alm
+Rate Sensitive Liabilities = SELECTEDVALUE('alm'[rsl])
+
+// Table stress
+Unhedged FX P&L = SELECTEDVALUE('stress'[unhedged_fx_pnl])
+
+// Table stress
+Residual FX P&L = SELECTEDVALUE('stress'[residual_fx_pnl])
+
+// Table stress
+Bond P&L = SELECTEDVALUE('stress'[bond_pnl])
+
+// Table stress
+ALM EVE change = SELECTEDVALUE('stress'[alm_eve_change])
+
+// Table stress
+ALM NII change = SELECTEDVALUE('stress'[alm_nii_change])
+
+// Table summary
+FX historical months = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "fx_months")
+
+// Table summary
+Spot proxy = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "spot_proxy")
+
+// Table summary
+Annualised FX log volatility = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "fx_log_vol_annual")
+
+// Table summary
+Peak debt = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "peak_cash_debt")
+
+// Table summary
+Max cash shortfall = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "max_cash_shortfall")
+
+// Table summary
+Net payable USD = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "net_payable_usd")
+
+// Table summary
+Hedged USD = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "hedged_usd")
+
+// Table summary
+Forward INR/USD = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "forward_rate")
+
+// Table summary
+IRS PV = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "swap_pv_lakh")
+
+// Table summary
+CCS PV = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "ccs_pv_lakh")
+
+// Table summary
+Bond price = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "bond_price_lakh")
+
+// Table summary
+Bond DV01 = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "bond_dv01_lakh")
+
+// Table summary
+NII change = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "alm_nii_100bp")
+
+// Table summary
+EVE change = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "alm_eve_change")
+
+// Table summary
+FX VaR = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "fx_var_lakh")
+
+// Table summary
+FX ES = CALCULATE(MAX('summary'[value]), 'summary'[metric] = "fx_es_lakh")
+
+// Table validation
+Checks = COUNTROWS('validation')
+
+// Table validation
+Passed checks = CALCULATE(COUNTROWS('validation'), 'validation'[status] = "PASS")
+
+// Table validation
+Failed checks = [Checks] - [Passed checks]

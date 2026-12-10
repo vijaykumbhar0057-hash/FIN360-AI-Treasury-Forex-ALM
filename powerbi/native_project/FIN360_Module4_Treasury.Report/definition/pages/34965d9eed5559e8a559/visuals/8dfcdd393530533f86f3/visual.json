@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "8dfcdd393530533f86f3",
+  "position": {
+    "x": 20.0,
+    "y": 465,
+    "z": 43000,
+    "width": 1228.0,
+    "height": 235,
+    "tabOrder": 43000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stress"
+                    }
+                  },
+                  "Property": "scenario"
+                }
+              },
+              "queryRef": "stress.scenario",
+              "nativeQueryRef": "scenario"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stress"
+                    }
+                  },
+                  "Property": "fx_shock"
+                }
+              },
+              "queryRef": "stress.fx_shock",
+              "nativeQueryRef": "fx_shock"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stress"
+                    }
+                  },
+                  "Property": "rate_bp"
+                }
+              },
+              "queryRef": "stress.rate_bp",
+              "nativeQueryRef": "rate_bp"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stress"
+                    }
+                  },
+                  "Property": "unhedged_fx_pnl"
+                }
+              },
+              "queryRef": "stress.unhedged_fx_pnl",
+              "nativeQueryRef": "unhedged_fx_pnl"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stress"
+                    }
+                  },
+                  "Property": "residual_fx_pnl"
+                }
+              },
+              "queryRef": "stress.residual_fx_pnl",
+              "nativeQueryRef": "residual_fx_pnl"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stress"
+                    }
+                  },
+                  "Property": "bond_pnl"
+                }
+              },
+              "queryRef": "stress.bond_pnl",
+              "nativeQueryRef": "bond_pnl"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stress"
+                    }
+                  },
+                  "Property": "alm_eve_change"
+                }
+              },
+              "queryRef": "stress.alm_eve_change",
+              "nativeQueryRef": "alm_eve_change"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "stress"
+                    }
+                  },
+                  "Property": "alm_nii_change"
+                }
+              },
+              "queryRef": "stress.alm_nii_change",
+              "nativeQueryRef": "alm_nii_change"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Stress outputs | separate cases, not additive'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

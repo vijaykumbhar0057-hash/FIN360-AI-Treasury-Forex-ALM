@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "ae4bbfda60305f8ca829",
+  "position": {
+    "x": 20.0,
+    "y": 465,
+    "z": 24000,
+    "width": 608.0,
+    "height": 235,
+    "tabOrder": 24000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "futures"
+                    }
+                  },
+                  "Property": "step"
+                }
+              },
+              "queryRef": "futures.step",
+              "nativeQueryRef": "step"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "futures"
+                    }
+                  },
+                  "Property": "contracts"
+                }
+              },
+              "queryRef": "futures.contracts",
+              "nativeQueryRef": "contracts"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "futures"
+                    }
+                  },
+                  "Property": "price"
+                }
+              },
+              "queryRef": "futures.price",
+              "nativeQueryRef": "price"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "futures"
+                    }
+                  },
+                  "Property": "mtm_lakh"
+                }
+              },
+              "queryRef": "futures.mtm_lakh",
+              "nativeQueryRef": "mtm_lakh"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "futures"
+                    }
+                  },
+                  "Property": "cumulative_mtm"
+                }
+              },
+              "queryRef": "futures.cumulative_mtm",
+              "nativeQueryRef": "cumulative_mtm"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Illustrative futures path'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

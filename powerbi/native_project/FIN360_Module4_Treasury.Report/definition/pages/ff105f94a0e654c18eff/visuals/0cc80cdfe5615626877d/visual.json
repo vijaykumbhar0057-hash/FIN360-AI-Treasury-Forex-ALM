@@ -1,0 +1,137 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "0cc80cdfe5615626877d",
+  "position": {
+    "x": 640.0,
+    "y": 465,
+    "z": 25000,
+    "width": 608.0,
+    "height": 235,
+    "tabOrder": 25000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "options"
+                    }
+                  },
+                  "Property": "delta_call"
+                }
+              },
+              "queryRef": "options.delta_call",
+              "nativeQueryRef": "delta_call"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "options"
+                    }
+                  },
+                  "Property": "delta_put"
+                }
+              },
+              "queryRef": "options.delta_put",
+              "nativeQueryRef": "delta_put"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "options"
+                    }
+                  },
+                  "Property": "gamma"
+                }
+              },
+              "queryRef": "options.gamma",
+              "nativeQueryRef": "gamma"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "options"
+                    }
+                  },
+                  "Property": "vega_per_point"
+                }
+              },
+              "queryRef": "options.vega_per_point",
+              "nativeQueryRef": "vega_per_point"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "options"
+                    }
+                  },
+                  "Property": "theta_call_per_day"
+                }
+              },
+              "queryRef": "options.theta_call_per_day",
+              "nativeQueryRef": "theta_call_per_day"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "options"
+                    }
+                  },
+                  "Property": "rho_call_per_point"
+                }
+              },
+              "queryRef": "options.rho_call_per_point",
+              "nativeQueryRef": "rho_call_per_point"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'FX Greeks | premium units'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

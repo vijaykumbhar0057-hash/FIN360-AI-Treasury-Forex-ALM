@@ -1,0 +1,130 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "8cb8ad0da10953dbb876",
+  "position": {
+    "x": 640.0,
+    "y": 125,
+    "z": 17000,
+    "width": 608.0,
+    "height": 325,
+    "tabOrder": 17000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hedges"
+                    }
+                  },
+                  "Property": "shock"
+                }
+              },
+              "queryRef": "hedges.shock",
+              "nativeQueryRef": "shock"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hedges"
+                    }
+                  },
+                  "Property": "Unhedged cost"
+                }
+              },
+              "queryRef": "hedges.Unhedged cost",
+              "nativeQueryRef": "Unhedged cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hedges"
+                    }
+                  },
+                  "Property": "Forward cost"
+                }
+              },
+              "queryRef": "hedges.Forward cost",
+              "nativeQueryRef": "Forward cost"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hedges"
+                    }
+                  },
+                  "Property": "Option cost"
+                }
+              },
+              "queryRef": "hedges.Option cost",
+              "nativeQueryRef": "Option cost"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "hedges"
+                  }
+                },
+                "Property": "shock"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Terminal hedge cost comparison | lakh'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

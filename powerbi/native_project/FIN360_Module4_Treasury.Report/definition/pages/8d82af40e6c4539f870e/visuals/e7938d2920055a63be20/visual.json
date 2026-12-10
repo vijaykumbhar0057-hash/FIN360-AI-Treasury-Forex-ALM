@@ -1,0 +1,109 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "e7938d2920055a63be20",
+  "position": {
+    "x": 640.0,
+    "y": 465,
+    "z": 33000,
+    "width": 608.0,
+    "height": 235,
+    "tabOrder": 33000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ccs"
+                    }
+                  },
+                  "Property": "year"
+                }
+              },
+              "queryRef": "ccs.year",
+              "nativeQueryRef": "year"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ccs"
+                    }
+                  },
+                  "Property": "usd_receive"
+                }
+              },
+              "queryRef": "ccs.usd_receive",
+              "nativeQueryRef": "usd_receive"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ccs"
+                    }
+                  },
+                  "Property": "inr_pay"
+                }
+              },
+              "queryRef": "ccs.inr_pay",
+              "nativeQueryRef": "inr_pay"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "ccs"
+                    }
+                  },
+                  "Property": "pv_net_lakh"
+                }
+              },
+              "queryRef": "ccs.pv_net_lakh",
+              "nativeQueryRef": "pv_net_lakh"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'CCS annual flows (USD / INR)'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

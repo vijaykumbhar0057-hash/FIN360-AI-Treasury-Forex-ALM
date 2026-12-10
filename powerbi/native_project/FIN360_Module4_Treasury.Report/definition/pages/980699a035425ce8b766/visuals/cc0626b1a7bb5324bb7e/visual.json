@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "cc0626b1a7bb5324bb7e",
+  "position": {
+    "x": 20.0,
+    "y": 465,
+    "z": 38000,
+    "width": 1228.0,
+    "height": 235,
+    "tabOrder": 38000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alm"
+                    }
+                  },
+                  "Property": "bucket"
+                }
+              },
+              "queryRef": "alm.bucket",
+              "nativeQueryRef": "bucket"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alm"
+                    }
+                  },
+                  "Property": "midpoint_years"
+                }
+              },
+              "queryRef": "alm.midpoint_years",
+              "nativeQueryRef": "midpoint_years"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alm"
+                    }
+                  },
+                  "Property": "liquidity_gap"
+                }
+              },
+              "queryRef": "alm.liquidity_gap",
+              "nativeQueryRef": "liquidity_gap"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alm"
+                    }
+                  },
+                  "Property": "cumulative_gap"
+                }
+              },
+              "queryRef": "alm.cumulative_gap",
+              "nativeQueryRef": "cumulative_gap"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alm"
+                    }
+                  },
+                  "Property": "repricing_gap"
+                }
+              },
+              "queryRef": "alm.repricing_gap",
+              "nativeQueryRef": "repricing_gap"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alm"
+                    }
+                  },
+                  "Property": "nii_shock_lakh"
+                }
+              },
+              "queryRef": "alm.nii_shock_lakh",
+              "nativeQueryRef": "nii_shock_lakh"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alm"
+                    }
+                  },
+                  "Property": "eve_base_lakh"
+                }
+              },
+              "queryRef": "alm.eve_base_lakh",
+              "nativeQueryRef": "eve_base_lakh"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "alm"
+                    }
+                  },
+                  "Property": "eve_shock_lakh"
+                }
+              },
+              "queryRef": "alm.eve_shock_lakh",
+              "nativeQueryRef": "eve_shock_lakh"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Separate contractual and repricing schedules'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

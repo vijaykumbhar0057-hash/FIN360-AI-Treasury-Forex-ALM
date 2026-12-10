@@ -1,0 +1,123 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "fe3d0c76ecb05e3aad41",
+  "position": {
+    "x": 20.0,
+    "y": 465,
+    "z": 32000,
+    "width": 608.0,
+    "height": 235,
+    "tabOrder": 32000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bond"
+                    }
+                  },
+                  "Property": "price"
+                }
+              },
+              "queryRef": "bond.price",
+              "nativeQueryRef": "price"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bond"
+                    }
+                  },
+                  "Property": "macaulay"
+                }
+              },
+              "queryRef": "bond.macaulay",
+              "nativeQueryRef": "macaulay"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bond"
+                    }
+                  },
+                  "Property": "modified"
+                }
+              },
+              "queryRef": "bond.modified",
+              "nativeQueryRef": "modified"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bond"
+                    }
+                  },
+                  "Property": "convexity"
+                }
+              },
+              "queryRef": "bond.convexity",
+              "nativeQueryRef": "convexity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "bond"
+                    }
+                  },
+                  "Property": "dv01"
+                }
+              },
+              "queryRef": "bond.dv01",
+              "nativeQueryRef": "dv01"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Bond sensitivity'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

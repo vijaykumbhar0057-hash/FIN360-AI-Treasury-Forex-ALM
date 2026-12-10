@@ -1,0 +1,151 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "3c1e005ec32c50c88a22",
+  "position": {
+    "x": 20.0,
+    "y": 465,
+    "z": 18000,
+    "width": 1228.0,
+    "height": 235,
+    "tabOrder": 18000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hedges"
+                    }
+                  },
+                  "Property": "shock"
+                }
+              },
+              "queryRef": "hedges.shock",
+              "nativeQueryRef": "shock"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hedges"
+                    }
+                  },
+                  "Property": "terminal_spot"
+                }
+              },
+              "queryRef": "hedges.terminal_spot",
+              "nativeQueryRef": "terminal_spot"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hedges"
+                    }
+                  },
+                  "Property": "unhedged_cost"
+                }
+              },
+              "queryRef": "hedges.unhedged_cost",
+              "nativeQueryRef": "unhedged_cost"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hedges"
+                    }
+                  },
+                  "Property": "forward_cost"
+                }
+              },
+              "queryRef": "hedges.forward_cost",
+              "nativeQueryRef": "forward_cost"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hedges"
+                    }
+                  },
+                  "Property": "option_cost"
+                }
+              },
+              "queryRef": "hedges.option_cost",
+              "nativeQueryRef": "option_cost"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hedges"
+                    }
+                  },
+                  "Property": "forward_saving"
+                }
+              },
+              "queryRef": "hedges.forward_saving",
+              "nativeQueryRef": "forward_saving"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "hedges"
+                    }
+                  },
+                  "Property": "option_saving"
+                }
+              },
+              "queryRef": "hedges.option_saving",
+              "nativeQueryRef": "option_saving"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Hedge scenarios | INR lakh'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

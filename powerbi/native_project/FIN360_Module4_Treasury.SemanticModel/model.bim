@@ -1,0 +1,1445 @@
+{
+  "name": "FIN360_Module4_Treasury",
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "en-US",
+    "sourceQueryCulture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "market",
+        "lineageTag": "5d94494a-bb83-5666-8672-5912b1b315cd",
+        "columns": [
+          {
+            "name": "month",
+            "dataType": "dateTime",
+            "sourceColumn": "month",
+            "summarizeBy": "none",
+            "lineageTag": "1fc98ac7-4a52-55d9-bf0d-46f85172311f",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "inr_per_usd",
+            "dataType": "double",
+            "sourceColumn": "inr_per_usd",
+            "summarizeBy": "none",
+            "lineageTag": "f170bfa8-27fe-5ca0-92d3-01b49432dfe5",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "log_return",
+            "dataType": "double",
+            "sourceColumn": "log_return",
+            "summarizeBy": "none",
+            "lineageTag": "0f71ac1c-1bb3-508e-af50-5c6660cc7557",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "source_url",
+            "dataType": "string",
+            "sourceColumn": "source_url",
+            "summarizeBy": "none",
+            "lineageTag": "8b14aa55-181a-527f-ab8a-0986ef49b0c9"
+          }
+        ],
+        "measures": [
+          {
+            "name": "INR per USD",
+            "expression": "SELECTEDVALUE('market'[inr_per_usd])",
+            "formatString": "0.0000",
+            "lineageTag": "cd5c1f9f-37ed-5a5d-ad7b-75ce8776d038"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "market",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module4_Final\\output\\market.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"month\", \"inr_per_usd\", \"log_return\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"month\", type date}, {\"inr_per_usd\", type number}, {\"log_return\", type number}, {\"source_url\", type text}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"month\", \"inr_per_usd\", \"log_return\", \"source_url\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "repo",
+        "lineageTag": "ca32cbe9-98fb-5dc3-91a4-eb89f0540d2a",
+        "columns": [
+          {
+            "name": "decision_date",
+            "dataType": "dateTime",
+            "sourceColumn": "decision_date",
+            "summarizeBy": "none",
+            "lineageTag": "7e429e24-e8b8-5e5b-b2db-5c0a182f69c7",
+            "formatString": "yyyy-MM-dd"
+          },
+          {
+            "name": "repo_rate",
+            "dataType": "double",
+            "sourceColumn": "repo_rate",
+            "summarizeBy": "none",
+            "lineageTag": "81ea201a-93e9-54af-ab3d-516909b139a3",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "source_url",
+            "dataType": "string",
+            "sourceColumn": "source_url",
+            "summarizeBy": "none",
+            "lineageTag": "f18419c6-58cf-50f4-b388-ffb9687760f9"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Policy repo rate",
+            "expression": "SELECTEDVALUE('repo'[repo_rate])",
+            "formatString": "0.00%",
+            "lineageTag": "69e77c6b-dfed-523e-a958-66771282a172"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "repo",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module4_Final\\output\\repo.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"decision_date\", \"repo_rate\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"decision_date\", type date}, {\"repo_rate\", type number}, {\"source_url\", type text}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"decision_date\", \"repo_rate\", \"source_url\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "cash",
+        "lineageTag": "663112db-2614-53ed-bd14-e39057305b34",
+        "columns": [
+          {
+            "name": "month",
+            "dataType": "double",
+            "sourceColumn": "month",
+            "summarizeBy": "none",
+            "lineageTag": "d8ad8c0d-bc56-5dc7-a952-b42c0452e114",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "opening",
+            "dataType": "double",
+            "sourceColumn": "opening",
+            "summarizeBy": "none",
+            "lineageTag": "6de285ed-68b0-5a8d-9f5b-ca5e3bcdcc88",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "receipts",
+            "dataType": "double",
+            "sourceColumn": "receipts",
+            "summarizeBy": "none",
+            "lineageTag": "3fd823a0-c923-5a7d-968a-2c14efd3ec0e",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "payments",
+            "dataType": "double",
+            "sourceColumn": "payments",
+            "summarizeBy": "none",
+            "lineageTag": "914ec1b2-2f30-5910-9a28-68d02650f2a3",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "interest",
+            "dataType": "double",
+            "sourceColumn": "interest",
+            "summarizeBy": "none",
+            "lineageTag": "fd971dc5-31b8-556d-8ea8-15c2c4eba3f7",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "draw",
+            "dataType": "double",
+            "sourceColumn": "draw",
+            "summarizeBy": "none",
+            "lineageTag": "e1ec8667-99a4-57a0-91e3-904a6ac8a383",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "repay",
+            "dataType": "double",
+            "sourceColumn": "repay",
+            "summarizeBy": "none",
+            "lineageTag": "a7cb4e48-eba3-550b-8734-f81bad593b70",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "closing",
+            "dataType": "double",
+            "sourceColumn": "closing",
+            "summarizeBy": "none",
+            "lineageTag": "f1954559-494a-5fd2-9e43-35ec760238e3",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "debt",
+            "dataType": "double",
+            "sourceColumn": "debt",
+            "summarizeBy": "none",
+            "lineageTag": "d977b580-ac1c-529b-8d05-18f89633fcf9",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "shortfall",
+            "dataType": "double",
+            "sourceColumn": "shortfall",
+            "summarizeBy": "none",
+            "lineageTag": "a6047b43-9e6f-5ffc-a118-d6bfac626915",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Closing cash",
+            "expression": "SELECTEDVALUE('cash'[closing])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "826a1ec7-e639-5b1e-99f6-ef5dc20c07b1"
+          },
+          {
+            "name": "Closing debt",
+            "expression": "SELECTEDVALUE('cash'[debt])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "f1bbc63f-2daf-5f94-a3d2-c1a6a89634c8"
+          },
+          {
+            "name": "Total Receipts",
+            "expression": "SELECTEDVALUE('cash'[receipts])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "9a4f1abd-32ea-5169-b7f9-b8b871f93278"
+          },
+          {
+            "name": "Total Payments",
+            "expression": "SELECTEDVALUE('cash'[payments])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "c32f3b43-da83-5588-b87b-b3d84f309c8a"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "cash",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module4_Final\\output\\cash.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"month\", \"opening\", \"receipts\", \"payments\", \"interest\", \"draw\", \"repay\", \"closing\", \"debt\", \"shortfall\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"month\", type number}, {\"opening\", type number}, {\"receipts\", type number}, {\"payments\", type number}, {\"interest\", type number}, {\"draw\", type number}, {\"repay\", type number}, {\"closing\", type number}, {\"debt\", type number}, {\"shortfall\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"month\", \"opening\", \"receipts\", \"payments\", \"interest\", \"draw\", \"repay\", \"closing\", \"debt\", \"shortfall\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "exposure",
+        "lineageTag": "ed53e315-3d65-5aba-9909-2908c8abd3e6",
+        "columns": [
+          {
+            "name": "item",
+            "dataType": "string",
+            "sourceColumn": "item",
+            "summarizeBy": "none",
+            "lineageTag": "fd89f134-f73c-5f69-a698-db294acfac38"
+          },
+          {
+            "name": "usd",
+            "dataType": "double",
+            "sourceColumn": "usd",
+            "summarizeBy": "none",
+            "lineageTag": "5f80ca73-bd15-5f03-9fb4-6c43adff5ed8",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "inr_lakh",
+            "dataType": "double",
+            "sourceColumn": "inr_lakh",
+            "summarizeBy": "none",
+            "lineageTag": "7eaf939b-1395-5679-87d7-ac15409294ed",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Signed FX position",
+            "expression": "SELECTEDVALUE('exposure'[inr_lakh])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "07da7a88-4b43-5745-bd98-39101349c314"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "exposure",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module4_Final\\output\\exposure.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"usd\", \"inr_lakh\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"item\", type text}, {\"usd\", type number}, {\"inr_lakh\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"item\", \"usd\", \"inr_lakh\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "options",
+        "lineageTag": "4d00c0e0-bebb-5718-b8af-445b8c71cd5a",
+        "columns": [
+          {
+            "name": "model",
+            "dataType": "string",
+            "sourceColumn": "model",
+            "summarizeBy": "none",
+            "lineageTag": "88ef80d2-a83c-5a09-86be-07aff03c524d"
+          },
+          {
+            "name": "call",
+            "dataType": "double",
+            "sourceColumn": "call",
+            "summarizeBy": "none",
+            "lineageTag": "24ef496f-79f5-5cdb-aa9c-8c568eb0b8c8",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "put",
+            "dataType": "double",
+            "sourceColumn": "put",
+            "summarizeBy": "none",
+            "lineageTag": "1ac335da-b62b-51aa-ac6b-92129d9bb9b2",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "delta_call",
+            "dataType": "double",
+            "sourceColumn": "delta_call",
+            "summarizeBy": "none",
+            "lineageTag": "2b5b9df9-4db1-5f23-bba6-c8ad2e60d609",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "delta_put",
+            "dataType": "double",
+            "sourceColumn": "delta_put",
+            "summarizeBy": "none",
+            "lineageTag": "05ba0f01-3785-5900-ad9a-00e545327b7e",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "gamma",
+            "dataType": "double",
+            "sourceColumn": "gamma",
+            "summarizeBy": "none",
+            "lineageTag": "8c9c6fc2-179f-56ce-8940-c4807e58b8d9",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "vega_per_point",
+            "dataType": "double",
+            "sourceColumn": "vega_per_point",
+            "summarizeBy": "none",
+            "lineageTag": "5d1e3f1d-7851-5cc7-be62-93358effcf86",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "theta_call_per_day",
+            "dataType": "double",
+            "sourceColumn": "theta_call_per_day",
+            "summarizeBy": "none",
+            "lineageTag": "8467d55a-a3d9-572e-9d62-830f856a8d69",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "rho_call_per_point",
+            "dataType": "double",
+            "sourceColumn": "rho_call_per_point",
+            "summarizeBy": "none",
+            "lineageTag": "4ecfa7c4-d846-5d80-89f8-76bc1ae84491",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "binomial_call",
+            "dataType": "double",
+            "sourceColumn": "binomial_call",
+            "summarizeBy": "none",
+            "lineageTag": "1fe5bd96-facc-5892-9369-ee49b353db9d",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "binomial_put",
+            "dataType": "double",
+            "sourceColumn": "binomial_put",
+            "summarizeBy": "none",
+            "lineageTag": "89ed69cf-9660-58fa-9938-f41059b68b13",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "steps",
+            "dataType": "double",
+            "sourceColumn": "steps",
+            "summarizeBy": "none",
+            "lineageTag": "e141de50-abb7-54af-acd2-19bb0dbc8f86",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "GK call",
+            "expression": "SELECTEDVALUE('options'[call])",
+            "formatString": "0.0000",
+            "lineageTag": "fe22cdeb-d5f5-527f-875f-b598c2baa15b"
+          },
+          {
+            "name": "CRR call",
+            "expression": "SELECTEDVALUE('options'[binomial_call])",
+            "formatString": "0.0000",
+            "lineageTag": "6bab3980-4b74-5b45-9b96-72b175f033dc"
+          },
+          {
+            "name": "GK put",
+            "expression": "SELECTEDVALUE('options'[put])",
+            "formatString": "0.0000",
+            "lineageTag": "5aca8627-83a9-5509-9fbb-68111e0b77a9"
+          },
+          {
+            "name": "Call delta",
+            "expression": "SELECTEDVALUE('options'[delta_call])",
+            "formatString": "0.0000",
+            "lineageTag": "1e9d55a8-c150-5f21-abe7-3f7229bbc26c"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "options",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module4_Final\\output\\options.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"call\", \"put\", \"delta_call\", \"delta_put\", \"gamma\", \"vega_per_point\", \"theta_call_per_day\", \"rho_call_per_point\", \"binomial_call\", \"binomial_put\", \"steps\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"model\", type text}, {\"call\", type number}, {\"put\", type number}, {\"delta_call\", type number}, {\"delta_put\", type number}, {\"gamma\", type number}, {\"vega_per_point\", type number}, {\"theta_call_per_day\", type number}, {\"rho_call_per_point\", type number}, {\"binomial_call\", type number}, {\"binomial_put\", type number}, {\"steps\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"model\", \"call\", \"put\", \"delta_call\", \"delta_put\", \"gamma\", \"vega_per_point\", \"theta_call_per_day\", \"rho_call_per_point\", \"binomial_call\", \"binomial_put\", \"steps\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "hedges",
+        "lineageTag": "6e2e3c5c-fa0a-51eb-8d4e-e512b992bda1",
+        "columns": [
+          {
+            "name": "shock",
+            "dataType": "double",
+            "sourceColumn": "shock",
+            "summarizeBy": "none",
+            "lineageTag": "d125c4a3-af5b-5eda-bb40-8f4f0476c686",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "terminal_spot",
+            "dataType": "double",
+            "sourceColumn": "terminal_spot",
+            "summarizeBy": "none",
+            "lineageTag": "f59b13ea-173b-588e-9032-ce7105785abf",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "unhedged_cost",
+            "dataType": "double",
+            "sourceColumn": "unhedged_cost",
+            "summarizeBy": "none",
+            "lineageTag": "41dc31fd-e4b8-555f-8476-b7334fe058b5",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "forward_cost",
+            "dataType": "double",
+            "sourceColumn": "forward_cost",
+            "summarizeBy": "none",
+            "lineageTag": "41539e6a-7e2c-519d-823a-85d25f415041",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "option_cost",
+            "dataType": "double",
+            "sourceColumn": "option_cost",
+            "summarizeBy": "none",
+            "lineageTag": "7baa6057-76c5-5103-8981-61aaf8c8166a",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "forward_saving",
+            "dataType": "double",
+            "sourceColumn": "forward_saving",
+            "summarizeBy": "none",
+            "lineageTag": "1036964f-5d06-5a65-ada3-3d64560ddf20",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "option_saving",
+            "dataType": "double",
+            "sourceColumn": "option_saving",
+            "summarizeBy": "none",
+            "lineageTag": "b56cb3e0-7412-59d2-a4cc-f78c2c553bde",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Unhedged cost",
+            "expression": "SELECTEDVALUE('hedges'[unhedged_cost])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "1e9da654-8248-59df-8268-d9d182f28a7a"
+          },
+          {
+            "name": "Forward cost",
+            "expression": "SELECTEDVALUE('hedges'[forward_cost])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "748b1777-c777-5bce-b9a3-a6a119dc169a"
+          },
+          {
+            "name": "Option cost",
+            "expression": "SELECTEDVALUE('hedges'[option_cost])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "ce44868b-5531-5cdb-8397-e6c0000e0cbd"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "hedges",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module4_Final\\output\\hedges.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"shock\", \"terminal_spot\", \"unhedged_cost\", \"forward_cost\", \"option_cost\", \"forward_saving\", \"option_saving\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"shock\", type number}, {\"terminal_spot\", type number}, {\"unhedged_cost\", type number}, {\"forward_cost\", type number}, {\"option_cost\", type number}, {\"forward_saving\", type number}, {\"option_saving\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"shock\", \"terminal_spot\", \"unhedged_cost\", \"forward_cost\", \"option_cost\", \"forward_saving\", \"option_saving\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "futures",
+        "lineageTag": "0c1dcea5-531f-5cb7-ab6e-612ef9e2b713",
+        "columns": [
+          {
+            "name": "step",
+            "dataType": "double",
+            "sourceColumn": "step",
+            "summarizeBy": "none",
+            "lineageTag": "38565b9d-b3a6-5d46-988c-bd7ff6be4e88",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "contracts",
+            "dataType": "double",
+            "sourceColumn": "contracts",
+            "summarizeBy": "none",
+            "lineageTag": "e5cc7f6e-845f-5943-b82c-e6af2beb45e6",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "price",
+            "dataType": "double",
+            "sourceColumn": "price",
+            "summarizeBy": "none",
+            "lineageTag": "d2b19059-0863-5a87-8bc4-b549553998b4",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "mtm_lakh",
+            "dataType": "double",
+            "sourceColumn": "mtm_lakh",
+            "summarizeBy": "none",
+            "lineageTag": "a571cef9-fa76-5e93-9963-488ad79cd6ee",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "cumulative_mtm",
+            "dataType": "double",
+            "sourceColumn": "cumulative_mtm",
+            "summarizeBy": "none",
+            "lineageTag": "b2a551c7-3127-57b8-8ffa-ed061cccd111",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "initial_margin_lakh",
+            "dataType": "double",
+            "sourceColumn": "initial_margin_lakh",
+            "summarizeBy": "none",
+            "lineageTag": "ed9d7e25-99f7-55a9-85d6-8b0bab1e1784",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Step MTM",
+            "expression": "SELECTEDVALUE('futures'[mtm_lakh])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "6cb4f55e-eb58-568b-a59a-d431222781f6"
+          },
+          {
+            "name": "Cumulative MTM",
+            "expression": "SELECTEDVALUE('futures'[cumulative_mtm])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "5384b06b-6bf5-50bd-936e-056a587163cc"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "futures",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module4_Final\\output\\futures.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"step\", \"contracts\", \"price\", \"mtm_lakh\", \"cumulative_mtm\", \"initial_margin_lakh\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"step\", type number}, {\"contracts\", type number}, {\"price\", type number}, {\"mtm_lakh\", type number}, {\"cumulative_mtm\", type number}, {\"initial_margin_lakh\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"step\", \"contracts\", \"price\", \"mtm_lakh\", \"cumulative_mtm\", \"initial_margin_lakh\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "swaps",
+        "lineageTag": "0b869de9-d51c-59d9-bdd7-f22bdef62d14",
+        "columns": [
+          {
+            "name": "year",
+            "dataType": "double",
+            "sourceColumn": "year",
+            "summarizeBy": "none",
+            "lineageTag": "9370c8fd-8eee-5238-ae63-48408cd98dc5",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "float_rate",
+            "dataType": "double",
+            "sourceColumn": "float_rate",
+            "summarizeBy": "none",
+            "lineageTag": "63e84a8a-db86-59b1-bf7b-7f93358419ab",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "fixed_rate",
+            "dataType": "double",
+            "sourceColumn": "fixed_rate",
+            "summarizeBy": "none",
+            "lineageTag": "490fbef6-b20d-555d-993d-fb8629f57c7f",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "net_cash_lakh",
+            "dataType": "double",
+            "sourceColumn": "net_cash_lakh",
+            "summarizeBy": "none",
+            "lineageTag": "58a1b2ae-d025-5f0e-8a4a-36848d133475",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "pv_lakh",
+            "dataType": "double",
+            "sourceColumn": "pv_lakh",
+            "summarizeBy": "none",
+            "lineageTag": "6f4c3e40-0782-5621-968d-3d1bd3a00c91",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "IRS net cash",
+            "expression": "SELECTEDVALUE('swaps'[net_cash_lakh])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "a8ba4892-9950-52b6-bc1f-204680fbdeba"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "swaps",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module4_Final\\output\\swaps.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"year\", \"float_rate\", \"fixed_rate\", \"net_cash_lakh\", \"pv_lakh\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"year\", type number}, {\"float_rate\", type number}, {\"fixed_rate\", type number}, {\"net_cash_lakh\", type number}, {\"pv_lakh\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"year\", \"float_rate\", \"fixed_rate\", \"net_cash_lakh\", \"pv_lakh\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "ccs",
+        "lineageTag": "23bdfe16-220e-5f7a-acb1-892be7ab2a9a",
+        "columns": [
+          {
+            "name": "year",
+            "dataType": "double",
+            "sourceColumn": "year",
+            "summarizeBy": "none",
+            "lineageTag": "9077b2db-87e8-5715-8078-3f387931a0a2",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "usd_receive",
+            "dataType": "double",
+            "sourceColumn": "usd_receive",
+            "summarizeBy": "none",
+            "lineageTag": "70f39ec4-5f1e-57a1-babc-c7c6bd53caaa",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "inr_pay",
+            "dataType": "double",
+            "sourceColumn": "inr_pay",
+            "summarizeBy": "none",
+            "lineageTag": "13760c57-eef0-5bea-9e60-137373c85dbe",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "pv_net_lakh",
+            "dataType": "double",
+            "sourceColumn": "pv_net_lakh",
+            "summarizeBy": "none",
+            "lineageTag": "aed2e891-ee47-5f26-aee3-0372cd35b080",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "ccs",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module4_Final\\output\\ccs.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"year\", \"usd_receive\", \"inr_pay\", \"pv_net_lakh\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"year\", type number}, {\"usd_receive\", type number}, {\"inr_pay\", type number}, {\"pv_net_lakh\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"year\", \"usd_receive\", \"inr_pay\", \"pv_net_lakh\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "bond",
+        "lineageTag": "61cef5ff-8367-5b40-b605-4db018abc4a8",
+        "columns": [
+          {
+            "name": "price",
+            "dataType": "double",
+            "sourceColumn": "price",
+            "summarizeBy": "none",
+            "lineageTag": "0071b0d5-fc4b-50a2-8e6e-f0660b8cd77b",
+            "formatString": "0.0000"
+          },
+          {
+            "name": "macaulay",
+            "dataType": "double",
+            "sourceColumn": "macaulay",
+            "summarizeBy": "none",
+            "lineageTag": "0449cabe-cf73-50c8-a566-9a6bab02d96d",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "modified",
+            "dataType": "double",
+            "sourceColumn": "modified",
+            "summarizeBy": "none",
+            "lineageTag": "806db5c2-0145-5e9c-a9ea-3b4254d7144e",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "convexity",
+            "dataType": "double",
+            "sourceColumn": "convexity",
+            "summarizeBy": "none",
+            "lineageTag": "2457b435-6d0a-5e8a-99c4-d77db19f4405",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "dv01",
+            "dataType": "double",
+            "sourceColumn": "dv01",
+            "summarizeBy": "none",
+            "lineageTag": "d874bd1a-895a-5ed8-84f0-980e3713550b",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "bond",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module4_Final\\output\\bond.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"price\", \"macaulay\", \"modified\", \"convexity\", \"dv01\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"price\", type number}, {\"macaulay\", type number}, {\"modified\", type number}, {\"convexity\", type number}, {\"dv01\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"price\", \"macaulay\", \"modified\", \"convexity\", \"dv01\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "bond_flows",
+        "lineageTag": "4a9446fe-9fa8-54e2-82cd-093d075c0d4a",
+        "columns": [
+          {
+            "name": "year",
+            "dataType": "double",
+            "sourceColumn": "year",
+            "summarizeBy": "none",
+            "lineageTag": "67147adb-6d71-519a-93ac-13ed0796a405",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "cash_lakh",
+            "dataType": "double",
+            "sourceColumn": "cash_lakh",
+            "summarizeBy": "none",
+            "lineageTag": "be5b3235-e0d6-5eaa-8575-81dd9d7664d2",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "pv_lakh",
+            "dataType": "double",
+            "sourceColumn": "pv_lakh",
+            "summarizeBy": "none",
+            "lineageTag": "90e2a54b-1b84-5d6d-b43a-450d0eacb794",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Bond cash",
+            "expression": "SELECTEDVALUE('bond_flows'[cash_lakh])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "a5396980-9815-57be-9c54-790869acf9ac"
+          },
+          {
+            "name": "Bond PV",
+            "expression": "SELECTEDVALUE('bond_flows'[pv_lakh])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "d859cdc9-5ba2-5c20-a9dd-757ca50d143a"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "bond_flows",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module4_Final\\output\\bond_flows.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"year\", \"cash_lakh\", \"pv_lakh\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"year\", type number}, {\"cash_lakh\", type number}, {\"pv_lakh\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"year\", \"cash_lakh\", \"pv_lakh\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "alm",
+        "lineageTag": "97000ac1-e223-5c0f-8821-8baf2b56643f",
+        "columns": [
+          {
+            "name": "bucket",
+            "dataType": "string",
+            "sourceColumn": "bucket",
+            "summarizeBy": "none",
+            "lineageTag": "1467a1dc-c347-543f-8803-49b481b89ce8"
+          },
+          {
+            "name": "midpoint_years",
+            "dataType": "double",
+            "sourceColumn": "midpoint_years",
+            "summarizeBy": "none",
+            "lineageTag": "3f2a721a-9cec-5369-ae04-979ed181b43b",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "asset_cash",
+            "dataType": "double",
+            "sourceColumn": "asset_cash",
+            "summarizeBy": "none",
+            "lineageTag": "abb4243a-b63e-5a5b-8f86-d89a6e2efc5e",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "liability_cash",
+            "dataType": "double",
+            "sourceColumn": "liability_cash",
+            "summarizeBy": "none",
+            "lineageTag": "3d0b2a27-c64a-5933-9e1c-c3d05eb6ff3b",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "liquidity_gap",
+            "dataType": "double",
+            "sourceColumn": "liquidity_gap",
+            "summarizeBy": "none",
+            "lineageTag": "6ba49af4-b855-5e5f-bd3d-54532374178d",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "cumulative_gap",
+            "dataType": "double",
+            "sourceColumn": "cumulative_gap",
+            "summarizeBy": "none",
+            "lineageTag": "8ae8c683-a8b6-5d18-aae9-6264c22c8fa7",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "rsa",
+            "dataType": "double",
+            "sourceColumn": "rsa",
+            "summarizeBy": "none",
+            "lineageTag": "eb78a912-fbb5-5dc2-b4dd-a84b219ec031",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "rsl",
+            "dataType": "double",
+            "sourceColumn": "rsl",
+            "summarizeBy": "none",
+            "lineageTag": "a9f3cad6-f31f-5f31-bd5f-58cdb5edd877",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "repricing_year",
+            "dataType": "double",
+            "sourceColumn": "repricing_year",
+            "summarizeBy": "none",
+            "lineageTag": "0e62e7fd-f8c8-55d0-98a3-0a79a4d797c0",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "repricing_gap",
+            "dataType": "double",
+            "sourceColumn": "repricing_gap",
+            "summarizeBy": "none",
+            "lineageTag": "8031bb6c-51ae-5004-8a85-994b2461c502",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "nii_shock_lakh",
+            "dataType": "double",
+            "sourceColumn": "nii_shock_lakh",
+            "summarizeBy": "none",
+            "lineageTag": "e45547f8-380b-5cba-810f-6c61a4116ab4",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "eve_base_lakh",
+            "dataType": "double",
+            "sourceColumn": "eve_base_lakh",
+            "summarizeBy": "none",
+            "lineageTag": "4d7152f7-b78d-5979-afcb-b454f6a4f8bb",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "eve_shock_lakh",
+            "dataType": "double",
+            "sourceColumn": "eve_shock_lakh",
+            "summarizeBy": "none",
+            "lineageTag": "2e90840a-1115-566b-9446-d4c06b61bbd0",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Liquidity gap",
+            "expression": "SELECTEDVALUE('alm'[liquidity_gap])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "75aba215-b4f1-5fcd-87e0-7dfbf8511e1a"
+          },
+          {
+            "name": "Cumulative gap",
+            "expression": "SELECTEDVALUE('alm'[cumulative_gap])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "f7a00d6c-c0d1-51c8-8bca-4d2ab4865198"
+          },
+          {
+            "name": "Rate Sensitive Assets",
+            "expression": "SELECTEDVALUE('alm'[rsa])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "bff7cb18-b5ed-5d10-9532-b422f2ab0737"
+          },
+          {
+            "name": "Rate Sensitive Liabilities",
+            "expression": "SELECTEDVALUE('alm'[rsl])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "331d37fa-9378-5d79-b0a2-c4629de00470"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "alm",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module4_Final\\output\\alm.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"midpoint_years\", \"asset_cash\", \"liability_cash\", \"liquidity_gap\", \"cumulative_gap\", \"rsa\", \"rsl\", \"repricing_year\", \"repricing_gap\", \"nii_shock_lakh\", \"eve_base_lakh\", \"eve_shock_lakh\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"bucket\", type text}, {\"midpoint_years\", type number}, {\"asset_cash\", type number}, {\"liability_cash\", type number}, {\"liquidity_gap\", type number}, {\"cumulative_gap\", type number}, {\"rsa\", type number}, {\"rsl\", type number}, {\"repricing_year\", type number}, {\"repricing_gap\", type number}, {\"nii_shock_lakh\", type number}, {\"eve_base_lakh\", type number}, {\"eve_shock_lakh\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"bucket\", \"midpoint_years\", \"asset_cash\", \"liability_cash\", \"liquidity_gap\", \"cumulative_gap\", \"rsa\", \"rsl\", \"repricing_year\", \"repricing_gap\", \"nii_shock_lakh\", \"eve_base_lakh\", \"eve_shock_lakh\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "stress",
+        "lineageTag": "4d4ef5f2-2232-54eb-a275-afdc334b0f2a",
+        "columns": [
+          {
+            "name": "scenario",
+            "dataType": "string",
+            "sourceColumn": "scenario",
+            "summarizeBy": "none",
+            "lineageTag": "9e641a13-9e7f-524f-8cce-5e99f3fd81d6"
+          },
+          {
+            "name": "fx_shock",
+            "dataType": "double",
+            "sourceColumn": "fx_shock",
+            "summarizeBy": "none",
+            "lineageTag": "a4a33a93-3578-5334-9824-cac291142714",
+            "formatString": "0.00%"
+          },
+          {
+            "name": "rate_bp",
+            "dataType": "double",
+            "sourceColumn": "rate_bp",
+            "summarizeBy": "none",
+            "lineageTag": "55b0aec7-e4f7-53b2-80e1-da02f494da5c",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "unhedged_fx_pnl",
+            "dataType": "double",
+            "sourceColumn": "unhedged_fx_pnl",
+            "summarizeBy": "none",
+            "lineageTag": "c0d227e6-fa44-5c22-bb23-ad471847ebe7",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "residual_fx_pnl",
+            "dataType": "double",
+            "sourceColumn": "residual_fx_pnl",
+            "summarizeBy": "none",
+            "lineageTag": "2e23f56d-08ae-5b8d-bf37-00543fb7d6ff",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "bond_pnl",
+            "dataType": "double",
+            "sourceColumn": "bond_pnl",
+            "summarizeBy": "none",
+            "lineageTag": "69c0bb49-040c-5e84-897f-89000b76dc59",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "alm_eve_change",
+            "dataType": "double",
+            "sourceColumn": "alm_eve_change",
+            "summarizeBy": "none",
+            "lineageTag": "a867127d-0d67-56c9-a1d0-dde10dfd2445",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "alm_nii_change",
+            "dataType": "double",
+            "sourceColumn": "alm_nii_change",
+            "summarizeBy": "none",
+            "lineageTag": "79e18f72-c4e0-5791-b819-c2244f4eda96",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Unhedged FX P&L",
+            "expression": "SELECTEDVALUE('stress'[unhedged_fx_pnl])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "90ab0bce-90e7-5999-81cc-cc47a00eea98"
+          },
+          {
+            "name": "Residual FX P&L",
+            "expression": "SELECTEDVALUE('stress'[residual_fx_pnl])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "94bda2a0-caf6-550e-b287-656aef56a93d"
+          },
+          {
+            "name": "Bond P&L",
+            "expression": "SELECTEDVALUE('stress'[bond_pnl])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "a4781a96-77c6-5ef9-a6a0-531a95b90e54"
+          },
+          {
+            "name": "ALM EVE change",
+            "expression": "SELECTEDVALUE('stress'[alm_eve_change])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "5582a750-161c-59ab-a96e-661ed6130d0e"
+          },
+          {
+            "name": "ALM NII change",
+            "expression": "SELECTEDVALUE('stress'[alm_nii_change])",
+            "formatString": "#,##0.00;(#,##0.00);-",
+            "lineageTag": "c2841268-f9e8-5376-8799-591eb2b16377"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "stress",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module4_Final\\output\\stress.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"fx_shock\", \"rate_bp\", \"unhedged_fx_pnl\", \"residual_fx_pnl\", \"bond_pnl\", \"alm_eve_change\", \"alm_nii_change\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"scenario\", type text}, {\"fx_shock\", type number}, {\"rate_bp\", type number}, {\"unhedged_fx_pnl\", type number}, {\"residual_fx_pnl\", type number}, {\"bond_pnl\", type number}, {\"alm_eve_change\", type number}, {\"alm_nii_change\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"scenario\", \"fx_shock\", \"rate_bp\", \"unhedged_fx_pnl\", \"residual_fx_pnl\", \"bond_pnl\", \"alm_eve_change\", \"alm_nii_change\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "summary",
+        "lineageTag": "02019926-67a7-590b-b2b2-50c32494aa87",
+        "columns": [
+          {
+            "name": "metric",
+            "dataType": "string",
+            "sourceColumn": "metric",
+            "summarizeBy": "none",
+            "lineageTag": "ad45ad95-ef89-5d9e-b7aa-b356fbec00a0"
+          },
+          {
+            "name": "value",
+            "dataType": "double",
+            "sourceColumn": "value",
+            "summarizeBy": "none",
+            "lineageTag": "4b39724c-d650-53b4-a065-b11e506c08e1",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          }
+        ],
+        "measures": [
+          {
+            "name": "FX historical months",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"fx_months\")",
+            "formatString": "0",
+            "lineageTag": "8ff8149b-043f-5df1-86a5-bcf14d64928c"
+          },
+          {
+            "name": "Spot proxy",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"spot_proxy\")",
+            "formatString": "0.0000",
+            "lineageTag": "86ffc5c0-0d38-5bdc-abdc-1db83d17af35"
+          },
+          {
+            "name": "Annualised FX log volatility",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"fx_log_vol_annual\")",
+            "formatString": "0.00%",
+            "lineageTag": "26d659bc-7c6e-58c1-977a-cea5a4e63f1c"
+          },
+          {
+            "name": "Peak debt",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"peak_cash_debt\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "6e4c379a-a83c-5403-8944-6cedbe8de00d"
+          },
+          {
+            "name": "Max cash shortfall",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"max_cash_shortfall\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "92c874f6-9ee2-59af-9345-7820f8d064cf"
+          },
+          {
+            "name": "Net payable USD",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"net_payable_usd\")",
+            "formatString": "#,##0",
+            "lineageTag": "68f78b22-e400-5539-9c0f-460c24a5280e"
+          },
+          {
+            "name": "Hedged USD",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"hedged_usd\")",
+            "formatString": "#,##0",
+            "lineageTag": "0d572f01-1dc7-52bb-9d5f-83ac0ead62b2"
+          },
+          {
+            "name": "Forward INR/USD",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"forward_rate\")",
+            "formatString": "0.0000",
+            "lineageTag": "82ec2cd2-2382-50a2-8397-18ae3d381c44"
+          },
+          {
+            "name": "IRS PV",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"swap_pv_lakh\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "eaea950e-dc2e-52ae-8b05-a94ed1ec31aa"
+          },
+          {
+            "name": "CCS PV",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"ccs_pv_lakh\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "0eddd911-70c3-5c16-ae8d-6b5fed09cd07"
+          },
+          {
+            "name": "Bond price",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"bond_price_lakh\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "9df50fb6-aabe-58c4-a7d5-81a76d94f84b"
+          },
+          {
+            "name": "Bond DV01",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"bond_dv01_lakh\")",
+            "formatString": "0.0000",
+            "lineageTag": "1f259155-674b-53cb-a973-bb9037096be7"
+          },
+          {
+            "name": "NII change",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"alm_nii_100bp\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "6760c7d4-4112-522f-aa56-3338e55c4e0c"
+          },
+          {
+            "name": "EVE change",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"alm_eve_change\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "9649550f-c612-54bc-b668-d0f9da703ad3"
+          },
+          {
+            "name": "FX VaR",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"fx_var_lakh\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "c8a5c3de-78d1-5e2b-b5cd-31abe80e3a99"
+          },
+          {
+            "name": "FX ES",
+            "expression": "CALCULATE(MAX('summary'[value]), 'summary'[metric] = \"fx_es_lakh\")",
+            "formatString": "#,##0.00",
+            "lineageTag": "e1e6be79-1213-5b6c-a884-524340a918ba"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "summary",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module4_Final\\output\\summary.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"value\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"metric\", type text}, {\"value\", type number}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"metric\", \"value\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "validation",
+        "lineageTag": "7c7bf2b1-b6ca-55c5-8953-e66f39d7a984",
+        "columns": [
+          {
+            "name": "check",
+            "dataType": "string",
+            "sourceColumn": "check",
+            "summarizeBy": "none",
+            "lineageTag": "49fa128c-3f59-5f0e-9487-38087abb6991"
+          },
+          {
+            "name": "status",
+            "dataType": "string",
+            "sourceColumn": "status",
+            "summarizeBy": "none",
+            "lineageTag": "4d451b82-aaa3-5ef8-8729-6d34e913bea1"
+          },
+          {
+            "name": "detail",
+            "dataType": "string",
+            "sourceColumn": "detail",
+            "summarizeBy": "none",
+            "lineageTag": "d2315bdf-46d0-5700-9948-52e5fb5e2a5c"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Checks",
+            "expression": "COUNTROWS('validation')",
+            "formatString": "0",
+            "lineageTag": "35808efb-019a-51eb-af8c-74cb079ed5c4"
+          },
+          {
+            "name": "Passed checks",
+            "expression": "CALCULATE(COUNTROWS('validation'), 'validation'[status] = \"PASS\")",
+            "formatString": "0",
+            "lineageTag": "f8cb26ef-7a91-5984-8399-e97b6f4b318f"
+          },
+          {
+            "name": "Failed checks",
+            "expression": "[Checks] - [Passed checks]",
+            "formatString": "0",
+            "lineageTag": "b7ffdad8-8bc7-540b-b4bb-eb54a3283fe7"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "validation",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module4_Final\\output\\validation.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"check\", type text}, {\"status\", type text}, {\"detail\", type text}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"check\", \"status\", \"detail\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "assumptions",
+        "lineageTag": "ddac7de8-59a6-55e4-9859-53f02b4022ce",
+        "columns": [
+          {
+            "name": "parameter",
+            "dataType": "string",
+            "sourceColumn": "parameter",
+            "summarizeBy": "none",
+            "lineageTag": "70ff4496-ac6e-5655-b7e8-ee57d6d587d3"
+          },
+          {
+            "name": "value",
+            "dataType": "double",
+            "sourceColumn": "value",
+            "summarizeBy": "none",
+            "lineageTag": "fd0dc806-aefb-5802-970a-e367f67e31b5",
+            "formatString": "#,##0.00;(#,##0.00);-"
+          },
+          {
+            "name": "classification",
+            "dataType": "string",
+            "sourceColumn": "classification",
+            "summarizeBy": "none",
+            "lineageTag": "f6c5eb6e-642b-5d9a-9dd1-169b5c142599"
+          }
+        ],
+        "measures": [],
+        "partitions": [
+          {
+            "name": "assumptions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = Csv.Document(File.Contents(\"C:\\FIN360_AI\\FIN360_Module4_Final\\output\\assumptions.csv\"), [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Nulls = Table.ReplaceValue(Headers, \"\", null, Replacer.ReplaceValue, {\"value\"}),",
+                "    Typed = Table.TransformColumnTypes(Nulls, {{\"parameter\", type text}, {\"value\", type number}, {\"classification\", type text}}, \"en-US\"),",
+                "    Selected = Table.SelectColumns(Typed, {\"parameter\", \"value\", \"classification\"})",
+                "in",
+                "    Selected"
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"market\", \"assumptions\", \"covariance\", \"allocations\", \"efficient_frontier\", \"allocation_sensitivity\", \"capital_allocation_line\", \"performance\", \"factor_exposures\", \"tail_risk\", \"stress_tests\", \"fund_comparison\", \"backtest_path\", \"backtest_summary\", \"ml_predictions\", \"ml_summary\", \"validation\"]"
+      }
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "52df2b224dae52e59350",
+  "position": {
+    "x": 20.0,
+    "y": 465,
+    "z": 12000,
+    "width": 1228.0,
+    "height": 235,
+    "tabOrder": 12000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cash"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "cash.month",
+              "nativeQueryRef": "month"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cash"
+                    }
+                  },
+                  "Property": "opening"
+                }
+              },
+              "queryRef": "cash.opening",
+              "nativeQueryRef": "opening"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cash"
+                    }
+                  },
+                  "Property": "interest"
+                }
+              },
+              "queryRef": "cash.interest",
+              "nativeQueryRef": "interest"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cash"
+                    }
+                  },
+                  "Property": "draw"
+                }
+              },
+              "queryRef": "cash.draw",
+              "nativeQueryRef": "draw"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cash"
+                    }
+                  },
+                  "Property": "repay"
+                }
+              },
+              "queryRef": "cash.repay",
+              "nativeQueryRef": "repay"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cash"
+                    }
+                  },
+                  "Property": "closing"
+                }
+              },
+              "queryRef": "cash.closing",
+              "nativeQueryRef": "closing"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cash"
+                    }
+                  },
+                  "Property": "debt"
+                }
+              },
+              "queryRef": "cash.debt",
+              "nativeQueryRef": "debt"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "cash"
+                    }
+                  },
+                  "Property": "shortfall"
+                }
+              },
+              "queryRef": "cash.shortfall",
+              "nativeQueryRef": "shortfall"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'12 month cash bridge | INR lakh'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.0.0/schema.json",
+  "name": "0b627776a2e15693b78f",
+  "displayName": "01 | Market data & governance",
+  "displayOption": "FitToPage",
+  "width": 1280,
+  "height": 720
+}

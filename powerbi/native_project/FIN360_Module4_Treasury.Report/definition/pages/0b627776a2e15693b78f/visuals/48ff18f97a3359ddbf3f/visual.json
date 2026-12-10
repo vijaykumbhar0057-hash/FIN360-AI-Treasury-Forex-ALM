@@ -1,0 +1,95 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "48ff18f97a3359ddbf3f",
+  "position": {
+    "x": 640.0,
+    "y": 465,
+    "z": 7000,
+    "width": 608.0,
+    "height": 235,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "repo"
+                    }
+                  },
+                  "Property": "decision_date"
+                }
+              },
+              "queryRef": "repo.decision_date",
+              "nativeQueryRef": "decision_date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "repo"
+                    }
+                  },
+                  "Property": "repo_rate"
+                }
+              },
+              "queryRef": "repo.repo_rate",
+              "nativeQueryRef": "repo_rate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "repo"
+                    }
+                  },
+                  "Property": "source_url"
+                }
+              },
+              "queryRef": "repo.source_url",
+              "nativeQueryRef": "source_url"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Selected policy decisions'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
